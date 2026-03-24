@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Creator</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+  <h1>AI Creator</h1>
+  <p class="subtitle">Generate images and videos using the best free AI models</p>
+
+  <form id="generate-form">
+
+    <div class="card">
+      <div class="card-title">Your prompt</div>
+      <textarea id="prompt" placeholder="Describe what you want to create..."></textarea>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Output type</div>
+      <div class="toggle-group">
+        <label>
+          <input type="radio" name="output_type" value="image" checked/>
+          <span>Image</span>
+        </label>
+        <label>
+          <input type="radio" name="output_type" value="video"/>
+          <span>Video</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Model selection</div>
+      <div class="toggle-group">
+        <label>
+          <input type="radio" name="mode" value="auto" checked/>
+          <span>Auto — system picks best</span>
+        </label>
+        <label>
+          <input type="radio" name="mode" value="manual"/>
+          <span>Manual — I'll choose</span>
+        </label>
+      </div>
+      <div id="model-dropdown">
+        <select id="model-select"></select>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-generate">Generate</button>
+
+  </form>
+
+  <div id="loader">
+    <div class="spinner"></div>
+    <span id="loader-text">Generating, please wait...</span>
+  </div>
+
+  <div id="result-box">
+    <div class="card">
+      <div class="meta-row">
+        <div>Model used: <span id="model-used"></span></div>
+      </div>
+      <div class="corrected-label">Corrected prompt</div>
+      <div class="corrected-box" id="corrected-prompt"></div>
+      <div id="media-output"></div>
+      <button class="btn-download" id="download-btn" style="display:none">Download</button>
+    </div>
+  </div>
+
+  <script src="/static/js/router_ui.js"></script>
+  <script src="/static/js/app.js"></script>
+
+</body>
+</html>

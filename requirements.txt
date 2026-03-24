@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+httpx
+groq
+google-generativeai
+jinja2
+pillow
+aiofiles
+python-dotenv
+requests
